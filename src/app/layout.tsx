@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Trilok Harmukh | Senior Frontend Engineer",
   description:
-    "Trilok Kumar Harmukh, a Mumbai-based frontend engineer building fast e-commerce experiences with React, Next.js and TypeScript. Explore my work at Zilo and JSW One.",
+    "Trilok Kumar Harmukh, a senior frontend engineer building fast e-commerce experiences with React, Next.js, Vue.js, and Nuxt.js. Explore my work at Zilo and JSW One.",
 };
 
 export default function RootLayout({
