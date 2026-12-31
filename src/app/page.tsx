@@ -10,7 +10,10 @@ import { schema } from "@/config/site";
 export const dynamic = "error";
 export default function Home() {
   return (
-    <main id="home">
+    <>
+      <a className="skip" href="#main">
+        Skip to main content
+      </a>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -18,13 +21,15 @@ export default function Home() {
         }}
       />
       <Navbar />
-      <HeroSection />
-      <ExperienceSection />
+      <main id="main" tabIndex={-1}>
+        <HeroSection />
+        <ExperienceSection />
 
-      <ProjectsSection />
-      <SkillsSection />
-      <EarlyProjects />
+        <ProjectsSection />
+        <SkillsSection />
+        <EarlyProjects />
+      </main>
       <ContactSection />
-    </main>
+    </>
   );
 }

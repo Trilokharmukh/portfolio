@@ -5,11 +5,16 @@ import { FiArrowUpRight, FiArrowDown } from "react-icons/fi";
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="wrap block">
+    <section
+      tabIndex={-1}
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="wrap block"
+    >
       <div className="project-heading">
-        <h2>Featured projects</h2>
+        <h2 id="projects-heading">Featured projects</h2>
         <a className="source" href="#early-projects">
-          Early projects <FiArrowDown />
+          Early projects <FiArrowDown aria-hidden="true" />
         </a>
       </div>
       <article className="flagship">
@@ -22,7 +27,7 @@ export default function ProjectsSection() {
             <p key={text}>{text}</p>
           ))}
           <a className="button dark" href="https://www.zilo.one">
-            Visit Zilo <FiArrowUpRight />
+            Visit Zilo <FiArrowUpRight aria-hidden="true" />
           </a>
         </div>
         <Image src="/images/storefront.svg" alt="" width={420} height={320} />
@@ -34,7 +39,7 @@ export default function ProjectsSection() {
               <CompanyLogo brand={project.brand} />
               {project.url ? (
                 <a href={project.url}>
-                  {project.title} <FiArrowUpRight />
+                  {project.title} <FiArrowUpRight aria-hidden="true" />
                 </a>
               ) : (
                 project.title

@@ -10,7 +10,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 78px;
+  scroll-padding-top: 94px;
 }
 body {
   margin: 0;
@@ -28,7 +28,7 @@ summary:hover {
   color: var(--purple);
 }
 :focus-visible {
-  outline: 3px solid #916df4;
+  outline: 3px solid #4823b7;
   outline-offset: 5px;
 }
 h1,
@@ -68,7 +68,7 @@ summary {
   align-items: center;
 }
 .bar {
-  height: 80px;
+  min-height: 80px;
   justify-content: space-between;
 }
 .brand {
@@ -93,7 +93,7 @@ button {
 .button,
 .social {
   justify-content: center;
-  height: 50px;
+  min-height: 50px;
   border-radius: 14px;
   transition: transform 0.18s;
 }
@@ -110,7 +110,7 @@ button {
 }
 .dark {
   background: var(--ink);
-  height: 44px;
+  min-height: 44px;
   border-radius: 30px;
 }
 .button svg {
@@ -161,13 +161,15 @@ h1 {
 .intro a {
   color: var(--ink);
   font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 .actions {
   gap: 12px;
 }
 .social {
   width: 48px;
-  height: 48px;
+  min-height: 48px;
   font-size: 21px;
   border: 1px solid #dbdae9;
   background: white;
@@ -292,7 +294,7 @@ h3 svg,
 }
 .info {
   flex: 1;
-  position: relative;
+  min-width: 0;
 }
 .info strong {
   display: block;
@@ -300,9 +302,9 @@ h3 svg,
   margin: 5px 0 12px;
 }
 .date {
-  position: absolute;
-  right: 0;
-  top: 4px;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
   font-size: 15px;
   font-weight: 650;
   color: var(--copy);
@@ -389,7 +391,7 @@ footer h2 {
 }
 @media (max-width: 820px) {
   .bar {
-    height: 68px;
+    min-height: 68px;
   }
   button {
     display: flex;
@@ -398,7 +400,11 @@ footer h2 {
     background: none;
     font-size: 24px;
     color: inherit;
-    margin-left: 10px;
+    margin: 0;
+  }
+  .menu {
+    margin-left: auto;
+    margin-right: 12px;
   }
   nav {
     display: none;
@@ -410,13 +416,15 @@ footer h2 {
     background: white;
     width: 100%;
     left: 0;
-    padding: 22px 6%;
-    gap: 20px;
+    padding: 10px 6%;
+    gap: 4px;
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
     border-bottom: 1px solid var(--line);
   }
   .dark {
-    margin-left: auto;
-    height: 39px;
+    margin-left: 0;
+    min-height: 44px;
     padding: 0 16px;
   }
   .hero {
@@ -451,12 +459,12 @@ footer h2 {
     font-size: 14px;
     padding: 0 14px;
     margin: 0;
-    height: 44px;
+    min-height: 44px;
     gap: 6px;
   }
   .social {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    min-height: 44px;
     font-size: 18px;
   }
   .block {
@@ -485,7 +493,6 @@ footer h2 {
     font-size: 21px;
   }
   .date {
-    position: static;
     font-size: 14px;
   }
   .info strong {
@@ -513,6 +520,10 @@ footer h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .button:hover,
+  .social:hover {
+    transform: none;
   }
   * {
     transition: none !important;
@@ -600,8 +611,8 @@ footer h2 {
   margin-top: 20px;
 }
 .profiles .social {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  min-height: 44px;
   font-size: 18px;
 }
 @media (max-width: 520px) {
@@ -611,7 +622,7 @@ footer h2 {
   .actions .button {
     font-size: 13px;
     gap: 5px;
-    height: 44px;
+    min-height: 44px;
     padding: 0 10px;
     margin: 0;
   }
@@ -631,6 +642,9 @@ footer h2 {
     flex-wrap: wrap;
     padding: 12px 0;
   }
+  .menu {
+    display: contents;
+  }
   .bar button {
     display: none;
   }
@@ -643,5 +657,126 @@ footer h2 {
     justify-content: space-between;
     margin-top: 12px;
     font-size: 14px;
+  }
+}
+
+.skip,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  background: white;
+  color: var(--ink);
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+:is(main, section, footer)[tabindex]:focus-visible {
+  outline-offset: -4px;
+}
+nav a,
+.brand,
+.email,
+h3 a,
+button,
+.source,
+.links a,
+summary {
+  min-height: 44px;
+  min-width: 44px;
+}
+nav a,
+.brand,
+.email,
+h3 a {
+  display: inline-flex;
+  align-items: center;
+}
+h3 a,
+.email {
+  gap: 6px;
+}
+a svg,
+summary svg {
+  flex: none;
+}
+button {
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.profiles span,
+.links span {
+  display: flex;
+}
+.projects article > a:first-child {
+  display: block;
+}
+body {
+  overflow-wrap: anywhere;
+}
+.actions,
+nav,
+.bar {
+  flex-wrap: wrap;
+}
+@media (min-width: 821px) {
+  .info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  .info > :not(.date) {
+    grid-column: 1/-1;
+  }
+  .info > h3:first-child {
+    grid-column: 1;
+  }
+}
+@media (max-height: 465px) {
+  header {
+    position: relative;
+  }
+  html {
+    scroll-padding-top: 12px;
+  }
+  .bar:has(nav.open) {
+    flex-wrap: wrap;
+  }
+  .menu:has(nav.open) {
+    display: contents;
+  }
+  .bar:has(nav.open) button {
+    margin-left: auto;
+    margin-right: 12px;
+  }
+  nav.open {
+    position: static;
+    order: 3;
+    max-height: none;
+    padding: 8px;
+    overflow: visible;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+  .button,
+  button,
+  .social {
+    border: 1px solid ButtonText;
   }
 }
