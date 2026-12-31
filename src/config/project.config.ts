@@ -27,14 +27,12 @@ export const EARLY_PROJECTS: Project[] = [
 export const PROFESSIONAL_PROJECTS = [
   {
     title: "Zilo Dynamic CMS",
-    brand: "zilo" as const,
     stack: "React · Payload CMS",
     story:
       "Merchandisers needed to change the storefront as campaigns went live. I built a React interface that reads layouts, navigation and themes from Payload. The team can arrange banners, carousels and countdowns, preview the page and publish without a code release.",
   },
   {
     title: "JSW One MSME",
-    brand: "jsw" as const,
     url: "https://www.jswonemsme.com/",
     stack: "Vue.js · Nuxt.js · Vuex",
     story:
@@ -42,21 +40,18 @@ export const PROFESSIONAL_PROJECTS = [
   },
   {
     title: "Strapi CMS Migration",
-    brand: "jsw" as const,
     stack: "Contentful · Strapi · Google Cloud Storage",
     story:
       "I migrated content from Contentful to Strapi, rebuilt the content models and set up role-based access for editors. I moved media into Google Cloud Storage and connected a CDN for image delivery.",
   },
   {
     title: "Notification Service",
-    brand: "jsw" as const,
     stack: "Node.js · Express · SendGrid",
     story:
       "I built a single API for email, WhatsApp, SMS and Slack notifications reaching over 150,000 users. I queued high-volume requests and added retries and logging so delivery failures could be traced and handled.",
   },
   {
     title: "Admin Portal",
-    brand: "jsw" as const,
     stack: "Next.js · React",
     story:
       "I built a portal where operations teams could maintain vendor records and schedule price changes in advance. I added access controls to restrict who could update sensitive business data.",
