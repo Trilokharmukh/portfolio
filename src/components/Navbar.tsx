@@ -1,72 +1,43 @@
 "use client";
-
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FaBars, FaTimes } from "react-icons/fa";
-import { NAV_ITEMS } from "@/config/common.config";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
+  const [open, setOpen] = useState(false);
   return (
-    <nav className="fixed w-full bg-white dark:bg-gray-900 shadow-md z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-xl font-bold"
-          >
-            Portfolio
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                {item.name}
-              </a>
-            ))}
-          </div>
-
-          {/* Mobile Navigation Button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-            >
-              {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation Menu */}
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="md:hidden"
-          >
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="block px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
+      <div
+        className="wrap bar"
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) setOpen(false);
+        }}
+      >
+        <a href="#home" className="brand" aria-label="Trilok Harmukh, home">
+          TH<span>.</span>
+        </a>
+        <nav id="navigation" className={open ? "open" : ""}>
+          {["Experience", "Skills", "Projects", "Contact"].map((name) => (
+            <a key={name} href={"#" + name.toLowerCase()}>
+              {name}
+            </a>
+          ))}
+        </nav>
+        <a className="button dark" href="mailto:trilokharmukh@gmail.com">
+          Let’s talk <FiArrowUpRight />
+        </a>
+        <button
+          aria-controls="navigation"
+          aria-expanded={open}
+          aria-label="Toggle menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <FiX /> : <FiMenu />}
+        </button>
       </div>
-    </nav>
+    </header>
   );
 }
