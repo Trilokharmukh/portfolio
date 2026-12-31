@@ -1,4 +1,4 @@
-import { NavItem, SkillCategory, Education, SocialLink } from "@/types";
+import { SocialLink } from "@/types";
 import {
   FaGithub,
   FaLinkedin,
@@ -52,56 +52,37 @@ export const SOCIAL_LINKS: SocialLink[] = [
   // },
 ];
 
-export const NAV_ITEMS: NavItem[] = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
-];
-
-export const SKILLS: SkillCategory = {
-  Technologies: [
-    "Vue.js",
-    "Nuxt.js",
+export const SKILLS = {
+  Frontend: [
+    "TypeScript",
+    "JavaScript",
     "React",
     "Next.js",
-    "HTML5",
-    "CSS3",
+    "Vue.js",
+    "Nuxt.js",
+    "React Native",
     "Tailwind CSS",
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
   ],
-  tools: [
+  "Data and APIs": [
+    "TanStack Query",
+    "Redux Toolkit",
+    "Node.js",
+    "REST APIs",
+    "Payload CMS",
+  ],
+  "Quality and delivery": [
+    "Jest",
+    "Sentry",
     "Git",
     "Docker",
-    "Strapi",
-    "Contentful",
-    "Confluence",
-    "GCP",
-    "SendGrid",
+    "Google Cloud",
+    "CI/CD",
   ],
-  "SEO & Analytics": [
-    "Google Analytics",
-    "MoEngage",
-    "Schema Markup",
-    "Sitemaps",
-    "Open Graph",
-    "Meta Tags",
+  "SEO and analytics": [
+    "Technical SEO",
+    "Google Search Console",
+    "Mixpanel",
+    "RudderStack",
   ],
+  "AI tools": ["Cursor", "OpenAI Codex", "Claude"],
 };
-
-export const EDUCATION: Education[] = [
-  {
-    degree: "Bachelor of Computer Science",
-    institution: "Christian collage of Enggineering and technology Bhilai",
-    period: "2018 – 2021",
-    grade: "GPA: 8.5/10",
-  },
-  {
-    degree: "Diploma in Information Technology",
-    institution: "UPU Gove Polytechnic College Durg",
-    period: "2015 – 2018",
-    grade: "GPA: 8.5/10",
-  },
-];
