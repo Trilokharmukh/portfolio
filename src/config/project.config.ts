@@ -32,10 +32,11 @@ export const PROFESSIONAL_PROJECTS = [
       "Merchandisers needed to change the storefront as campaigns went live. I built a React interface that reads layouts, navigation and themes from Payload. The team can arrange banners, carousels and countdowns, preview the page and publish without a code release.",
   },
   {
-    title: "JSW E-commerce Platform",
+    title: "JSW One MSME",
+    url: "https://www.jswonemsme.com/",
     stack: "Vue.js · Nuxt.js · Vuex",
     story:
-      "I used server rendering and static generation to make product content available on the first request. I managed shared state with Vuex and used caching, image optimization and lazy loading to reduce the work browsers do on page load.",
+      "I built storefront features for a B2B e-commerce platform where businesses source steel, cement and other construction materials. I used Nuxt.js server rendering, caching and lazy loading to speed up product browsing.",
   },
   {
     title: "Strapi CMS Migration",
