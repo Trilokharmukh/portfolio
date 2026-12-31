@@ -6,9 +6,17 @@ import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import Navbar from "@/components/Navbar";
 
+import { schema } from "@/config/site";
+export const dynamic = "error";
 export default function Home() {
   return (
     <main id="home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
       <HeroSection />
       <ExperienceSection />

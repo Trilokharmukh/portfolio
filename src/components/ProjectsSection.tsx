@@ -1,4 +1,5 @@
-import { PROFESSIONAL_PROJECTS } from "@/config/project.config";
+import CompanyLogo from "./CompanyLogo";
+import { PROFESSIONAL_PROJECTS, ZILO_WEB } from "@/config/project.config";
 import Image from "next/image";
 import { FiArrowUpRight, FiArrowDown } from "react-icons/fi";
 
@@ -13,22 +14,13 @@ export default function ProjectsSection() {
       </div>
       <article className="flagship">
         <div>
-          <h3>Zilo Web</h3>
+          <h3>
+            <CompanyLogo brand="zilo" /> Zilo Web
+          </h3>
           <strong>React · Next.js · TypeScript · TanStack Query</strong>
-          <p>
-            I built the storefront for Zilo, a B2C fashion quick commerce
-            platform offering 60-minute delivery in select locations.
-          </p>
-          <p>
-            I integrated Google Maps, address autocomplete and browser
-            geolocation so shoppers can pinpoint their address and check
-            delivery availability.
-          </p>
-          <p>
-            I virtualized the grid and cached each page of results. Shoppers can
-            open a product and return to the same row without downloading
-            earlier pages again.
-          </p>
+          {ZILO_WEB.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
           <a className="button dark" href="https://www.zilo.one">
             Visit Zilo <FiArrowUpRight />
           </a>
@@ -39,6 +31,7 @@ export default function ProjectsSection() {
         <article className="case" key={project.title}>
           <div>
             <h3>
+              <CompanyLogo brand={project.brand} />
               {project.url ? (
                 <a href={project.url}>
                   {project.title} <FiArrowUpRight />

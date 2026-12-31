@@ -258,27 +258,37 @@ h3 svg,
   padding: 32px 0;
   gap: 24px;
 }
-.logo {
+.company-mark {
   display: grid;
   place-items: center;
+  width: 84px;
   flex: none;
-  background: #12265c;
-  border-radius: 15px;
-  width: 62px;
-  height: 62px;
-  color: white;
-  font-size: 21px;
-  font-weight: 850;
-  letter-spacing: -0.07em;
+  align-self: flex-start;
 }
-.zilo {
-  background: #141417;
-  font-size: 30px;
-  letter-spacing: -0.1em;
+.company-logo {
+  display: block;
+  height: auto;
+  flex: none;
 }
-
-.JSW {
-  font-style: italic;
+.company-logo.zilo {
+  width: 54px;
+}
+.company-logo.jsw {
+  width: 84px;
+}
+#projects article h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#projects .company-logo.zilo {
+  width: 42px;
+}
+#projects .company-logo.jsw {
+  width: 66px;
+}
+.case h3 {
+  font-size: 23px;
 }
 .info {
   flex: 1;
@@ -459,14 +469,17 @@ footer h2 {
     gap: 12px;
     padding: 25px 0;
   }
-  .logo {
-    width: 42px;
-    height: 42px;
-    font-size: 16px;
-    border-radius: 11px;
+  .company-mark {
+    width: 58px;
   }
-  .zilo {
-    font-size: 21px;
+  .company-mark .jsw {
+    width: 58px;
+  }
+  .company-mark .zilo {
+    width: 42px;
+  }
+  .case h3 {
+    font-size: 20px;
   }
   h3 {
     font-size: 21px;
@@ -529,7 +542,7 @@ footer h2 {
   border-radius: 24px;
   margin-bottom: 32px;
 }
-.flagship img {
+.flagship > img {
   width: 100%;
   height: auto;
 }
@@ -568,7 +581,7 @@ footer h2 {
   .flagship {
     padding: 22px;
   }
-  .flagship img {
+  .flagship > img {
     grid-row: 1;
     max-width: 400px;
     justify-self: center;
@@ -606,5 +619,29 @@ footer h2 {
 @media (max-width: 365px) {
   .actions .button {
     width: 100%;
+  }
+}
+
+@media (max-width: 820px) and (scripting: none) {
+  header {
+    position: static;
+  }
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .bar button {
+    display: none;
+  }
+  nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 14px;
   }
 }

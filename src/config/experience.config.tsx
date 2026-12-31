@@ -15,7 +15,8 @@ export const EXPERIENCES = [
   },
   {
     company: "JSW One Platforms",
-    logo: "JSW",
+    logo: "jsw",
+    url: "https://www.jswonemsme.com/",
     role: "Associate Software Engineer",
     dates: "Sep 2022 – Sep 2025",
     summary:
@@ -25,4 +26,4 @@ export const EXPERIENCES = [
       "Automated deployments to Cloud Run using Cloud Build.",
     ],
   },
-];
+] as const;
