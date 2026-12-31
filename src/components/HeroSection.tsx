@@ -1,5 +1,10 @@
 import Image from "next/image";
-import { FiArrowDown, FiCode, FiMousePointer } from "react-icons/fi";
+import {
+  FiDownload,
+  FiArrowDown,
+  FiCode,
+  FiMousePointer,
+} from "react-icons/fi";
 import { SOCIAL_LINKS } from "@/config/common.config";
 import photo from "../../public/images/trilok.jpg";
 
@@ -15,9 +20,19 @@ export default function HeroSection() {
           built the web storefront from the ground up.
         </p>
         <div className="actions">
-          <a className="button primary" href="#experience">
-            View my work <FiArrowDown />
+          <a className="button primary" href="#projects">
+            View my work <FiArrowDown aria-hidden="true" />
           </a>
+          <a
+            className="button resume"
+            href="/Trilok_Harmukh_Resume.pdf"
+            download
+          >
+            Download résumé<span className="sr-only"> (PDF)</span>{" "}
+            <FiDownload aria-hidden="true" />
+          </a>
+        </div>
+        <div className="actions profiles">
           {SOCIAL_LINKS.slice(0, 3).map((link) => (
             <a
               className="social"
@@ -25,7 +40,7 @@ export default function HeroSection() {
               key={link.label}
               href={link.href}
             >
-              {link.icon}
+              <span aria-hidden="true">{link.icon}</span>
             </a>
           ))}
         </div>
@@ -40,10 +55,10 @@ export default function HeroSection() {
           />
         </div>
         <span className="code" aria-hidden="true">
-          <FiCode />
+          <FiCode aria-hidden="true" />
         </span>
         <span className="pointer" aria-hidden="true">
-          <FiMousePointer />
+          <FiMousePointer aria-hidden="true" />
         </span>
       </div>
     </section>

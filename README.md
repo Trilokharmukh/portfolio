@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Accessibility checks
+
+Use Node 24 for the test tools. Install dependencies with `npm ci` and install the test browser with `npx playwright install chromium`. Run the production build locally.
+
+```sh
+npm run build
+npm start -- -H 127.0.0.1 -p 4273
+```
+
+In another terminal, run both checks.
+
+```sh
+npm run test:a11y
+npm run audit:a11y
+```
+
+The first command checks keyboard focus, menu behavior, disclosures, target size, reflow, hero contrast and Guidepup virtual screen reader output. The second runs Axe in initial and expanded states and Lighthouse accessibility in mobile and desktop modes. Review incomplete checks manually. Reports go to the ignored `reports/` directory. Override the defaults with `REPORT_DIR`, `CHROME_PATH` or `AUDIT_URL` for a trusted local build.
+
+For manual verification, start at 1280 × 800 and use browser zoom at 200% and 400%. Check that links and menus remain reachable without horizontal scrolling. Test landmarks, heading order, link names, disclosure state and menu focus with a native screen reader before making a conformance claim.

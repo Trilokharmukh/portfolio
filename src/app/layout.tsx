@@ -2,12 +2,34 @@ import type { Metadata } from "next";
 import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Trilok Harmukh | Senior Frontend Engineer",
-  description:
-    "Trilok Kumar Harmukh, a senior frontend engineer building fast e-commerce experiences with React, Next.js, Vue.js, and Nuxt.js. Explore my work at Zilo and JSW One.",
+import { origin, title, description } from "@/config/site";
+const image = {
+  url: origin + "/social.png",
+  width: 1200,
+  height: 630,
+  alt: title,
 };
-
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  title,
+  description,
+  authors: [{ name: "Trilok Kumar Harmukh", url: origin }],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+  },
+  openGraph: {
+    type: "website",
+    url: origin + "/",
+    title,
+    description,
+    siteName: "Trilok Harmukh",
+    images: [image],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
+};
 export default function RootLayout({
   children,
 }: {
