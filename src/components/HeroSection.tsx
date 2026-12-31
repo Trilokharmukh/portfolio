@@ -15,7 +15,7 @@ export default function HeroSection() {
           built the web storefront from the ground up.
         </p>
         <div className="actions">
-          <a className="button primary" href="#experience">
+          <a className="button primary" href="#projects">
             View my work <FiArrowDown />
           </a>
           {SOCIAL_LINKS.slice(0, 3).map((link) => (

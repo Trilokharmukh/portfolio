@@ -1,3 +1,4 @@
+import EarlyProjects from "@/components/EarlyProjects";
 import HeroSection from "@/components/HeroSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
@@ -12,8 +13,9 @@ export default function Home() {
       <HeroSection />
       <ExperienceSection />
 
-      <SkillsSection />
       <ProjectsSection />
+      <SkillsSection />
+      <EarlyProjects />
       <ContactSection />
     </main>
   );

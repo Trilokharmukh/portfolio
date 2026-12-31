@@ -20,7 +20,7 @@ export default function Navbar() {
           TH<span>.</span>
         </a>
         <nav id="navigation" className={open ? "open" : ""}>
-          {["Experience", "Skills", "Projects", "Contact"].map((name) => (
+          {["Experience", "Projects", "Skills", "Contact"].map((name) => (
             <a key={name} href={"#" + name.toLowerCase()}>
               {name}
             </a>
