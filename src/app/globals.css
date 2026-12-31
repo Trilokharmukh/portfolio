@@ -278,17 +278,6 @@ h3 svg,
 .company-logo.jsw {
   width: 84px;
 }
-#projects article h3 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-#projects .company-logo.zilo {
-  width: 42px;
-}
-#projects .company-logo.jsw {
-  width: 66px;
-}
 .case h3 {
   font-size: 23px;
 }
@@ -547,20 +536,17 @@ footer h2 {
   gap: 5%;
 }
 .flagship {
-  grid-template-columns: 53% 42%;
+  grid-template-columns: 34% 61%;
+  align-items: start;
   padding: 4%;
   background: var(--wash);
   border-radius: 24px;
   margin-bottom: 32px;
 }
-.flagship > img {
-  width: 100%;
-  height: auto;
-}
 .flagship h3 {
   font-size: clamp(32px, 3vw, 42px);
 }
-.flagship p {
+.flagship p + p {
   margin-top: 14px;
 }
 .flagship .button {
@@ -591,11 +577,6 @@ footer h2 {
   }
   .flagship {
     padding: 22px;
-  }
-  .flagship > img {
-    grid-row: 1;
-    max-width: 400px;
-    justify-self: center;
   }
 }
 
@@ -683,7 +664,7 @@ footer h2 {
   padding: 12px 16px;
   border-radius: 8px;
 }
-:is(main, section, footer)[tabindex]:focus-visible {
+:is(main, footer)[tabindex]:focus-visible {
   outline-offset: -4px;
 }
 nav a,
